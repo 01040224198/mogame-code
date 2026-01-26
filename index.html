@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mogame Code - الرئيسية</title>
+    <link rel="stylesheet" href="home.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/x-icon" href="images/logo.png">
+</head>
+<body class="dark-mode">
+    <!-- شريط التنقل -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo-section">
+                <a href="index.html" class="logo-link">
+                    <img src="images/logo.png" alt="Mogame Code Logo" class="logo">
+                    <span class="site-name">Mogame Code</span>
+                </a>
+            </div>
+            
+            <div class="nav-links">
+                <a href="index.html" class="nav-link active"><i class="fas fa-home"></i> الصفحة الرئيسية</a>
+                <a href="codes.html" class="nav-link"><i class="fas fa-code"></i> اكوادي</a>
+                <a href="apps.html" class="nav-link"><i class="fas fa-mobile-alt"></i> التطبيقات</a>
+                <a href="games.html" class="nav-link"><i class="fas fa-gamepad"></i> الألعاب</a>
+                <a href="code_editor.html" class="nav-link"><i class="fas fa-edit"></i> محرر اكواد</a>
+                
+                <!-- زر تسجيل الدخول/الملف الشخصي -->
+                <div class="auth-section">
+                    <a href="login.html" class="login-btn" id="loginBtn">
+                        <i class="fas fa-sign-in-alt"></i> تسجيل الدخول
+                    </a>
+                    <div class="user-profile hidden" id="userProfile">
+                        <div class="user-avatar">
+                            <i class="fas fa-user-circle"></i>
+                        </div>
+                        <span class="username" id="username">مستخدم</span>
+                        <div class="user-dropdown">
+                            <div class="user-info">
+                                <p><strong>البريد:</strong> <span id="userEmail"></span></p>
+                                <p><strong>تاريخ التسجيل:</strong> <span id="userDate"></span></p>
+                            </div>
+                            <a href="#" class="logout-btn" id="logoutBtn">تسجيل الخروج</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <button class="menu-toggle" id="menuToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- القسم الرئيسي -->
+    <main class="main-content">
+        <!-- قسم المقدمة -->
+        <section class="hero-section">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1 class="hero-title">مرحباً بك في <span class="highlight">Mogame Code</span></h1>
+                    <p class="hero-subtitle">مكانك المثالي للعثور على أفضل الأكواد، التطبيقات والألعاب المصممة خصيصاً لك</p>
+                    <div class="hero-buttons">
+                        <a href="#about" class="btn primary-btn">تعرف عليّ</a>
+                        <a href="codes.html" class="btn secondary-btn">تصفح الأكواد</a>
+                    </div>
+                </div>
+                <div class="hero-image">
+                    <div class="image-frame">
+                        <img src="images/profile.jpg" alt="Mogame Code" class="profile-img">
+                    </div>
+                </div>
+            </div>
+            
+            <!-- مؤشرات الانتقال -->
+            <div class="scroll-indicator">
+                <i class="fas fa-chevron-down pulse"></i>
+            </div>
+        </section>
+
+        <!-- قسم عني -->
+        <section class="about-section" id="about">
+            <div class="section-header">
+                <h2 class="section-title">معلومات عني</h2>
+                <p class="section-subtitle">مطور ومسوق رقمي متخصص في إنشاء محتوى تقني متميز</p>
+            </div>
+            
+            <div class="about-content">
+                <div class="about-card">
+                    <div class="about-icon">
+                        <i class="fas fa-code"></i>
+                    </div>
+                    <h3>مطور ويب</h3>
+                    <p>أمتلك خبرة في تطوير تطبيقات الويب باستخدام HTML, CSS, JavaScript وتقنيات الويب الحديثة.</p>
+                </div>
+                
+                <div class="about-card">
+                    <div class="about-icon">
+                        <i class="fas fa-gamepad"></i>
+                    </div>
+                    <h3>مطور ألعاب</h3>
+                    <p>متخصص في تطوير الألعاب البسيطة والتفاعلية التي تعمل على جميع الأجهزة.</p>
+                </div>
+                
+                <div class="about-card">
+                    <div class="about-icon">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <h3>مطور تطبيقات</h3>
+                    <p>أقوم بتطوير تطبيقات عملية ومفيدة تلبي احتياجات المستخدمين اليومية.</p>
+                </div>
+                
+                <div class="about-card">
+                    <div class="about-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>مسوق رقمي</h3>
+                    <p>أقدم خدمات التسويق الرقمي ومساعدة المطورين في نشر وتوزيع منتجاتهم الرقمية.</p>
+                </div>
+            </div>
+            
+            <!-- وسائل التواصل الاجتماعي -->
+            <div class="social-section">
+                <h3>تابعني على وسائل التواصل</h3>
+                <div class="social-links">
+                    <a href="https://youtube.com" target="_blank" class="social-link youtube">
+                        <i class="fab fa-youtube"></i> يوتيوب
+                    </a>
+                    <a href="https://facebook.com" target="_blank" class="social-link facebook">
+                        <i class="fab fa-facebook"></i> فيسبوك
+                    </a>
+                    <a href="https://twitter.com" target="_blank" class="social-link twitter">
+                        <i class="fab fa-twitter"></i> تويتر
+                    </a>
+                    <a href="https://instagram.com" target="_blank" class="social-link instagram">
+                        <i class="fab fa-instagram"></i> انستجرام
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- قسم المشاريع المنجزة -->
+        <section class="projects-section">
+            <div class="section-header">
+                <h2 class="section-title">المشاريع المنجزة</h2>
+                <p class="section-subtitle">أبرز المشاريع التي قمت بتسليمها للعملاء</p>
+            </div>
+            
+            <div class="projects-grid">
+                <div class="project-card">
+                    <div class="project-image">
+                        <div class="project-badge">تطبيق ويب</div>
+                    </div>
+                    <div class="project-content">
+                        <h3>نظام إدارة المتاجر</h3>
+                        <p>نظام متكامل لإدارة المتاجر الإلكترونية مع لوحة تحكم تفاعلية.</p>
+                        <div class="project-tech">
+                            <span>HTML</span>
+                            <span>CSS</span>
+                            <span>JavaScript</span>
+                            <span>PHP</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="project-card">
+                    <div class="project-image">
+                        <div class="project-badge">لعبة</div>
+                    </div>
+                    <div class="project-content">
+                        <h3>لعبة المغامرة الفضائية</h3>
+                        <p>لعبة ثنائية الأبعاد بمستويات متعددة وتحديات شيقة.</p>
+                        <div class="project-tech">
+                            <span>JavaScript</span>
+                            <span>Canvas</span>
+                            <span>HTML5</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="project-card">
+                    <div class="project-image">
+                        <div class="project-badge">تطبيق جوال</div>
+                    </div>
+                    <div class="project-content">
+                        <h3>تطبيق الطقس الذكي</h3>
+                        <p>تطبيق يقدم تنبؤات دقيقة لحالة الطقس مع واجهة مستخدم جذابة.</p>
+                        <div class="project-tech">
+                            <span>React Native</span>
+                            <span>API</span>
+                            <span>JavaScript</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- قسم آراء العملاء -->
+        <section class="testimonials-section">
+            <div class="section-header">
+                <h2 class="section-title">آراء العملاء</h2>
+                <p class="section-subtitle">ماذا قالوا عن مشاريعهم بعد التسليم</p>
+            </div>
+            
+            <div class="testimonials-slider">
+                <div class="testimonial-card">
+                    <div class="testimonial-header">
+                        <div class="client-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="client-info">
+                            <h4>أحمد محمد</h4>
+                            <p>صاحب متجر إلكتروني</p>
+                        </div>
+                        <div class="rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                    <p class="testimonial-text">
+                        "مشروع نظام إدارة المتجر تجاوز توقعاتي. واجهة سهلة الاستخدام وأداء ممتاز. أوصي بشدة بالتعامل مع Mogame Code."
+                    </p>
+                </div>
+                
+                <div class="testimonial-card">
+                    <div class="testimonial-header">
+                        <div class="client-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="client-info">
+                            <h4>سارة خالد</h4>
+                            <p>مطورة ألعاب مستقلة</p>
+                        </div>
+                        <div class="rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                        </div>
+                    </div>
+                    <p class="testimonial-text">
+                        "لعبة المغامرة الفضائية التي صممها لي كانت رائعة. الرسوميات والأداء ممتازان. العمل كان احترافياً وسريع التسليم."
+                    </p>
+                </div>
+                
+                <div class="testimonial-card">
+                    <div class="testimonial-header">
+                        <div class="client-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="client-info">
+                            <h4>عبدالله فارس</h4>
+                            <p>رائد أعمال تقني</p>
+                        </div>
+                        <div class="rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                    <p class="testimonial-text">
+                        "تطبيق الطقس الذكي حقق نجاحاً كبيراً بين مستخدمينا. التصميم العصري والدقة في البيانات كانت ممتازة."
+                    </p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- الفوتر -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Mogame Code</h3>
+                <p>منصة متكاملة لتطوير الأكواد، التطبيقات والألعاب الرقمية. نقدم حلولاً تقنية مبتكرة تلبي احتياجات المستخدمين.</p>
+                <div class="footer-social">
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-section">
+                <h3>الصفحات</h3>
+                <ul class="footer-links">
+                    <li><a href="index.html">الصفحة الرئيسية</a></li>
+                    <li><a href="codes.html">أكوادي</a></li>
+                    <li><a href="apps.html">التطبيقات</a></li>
+                    <li><a href="games.html">الألعاب</a></li>
+                    <li><a href="code_editor.html">محرر الأكواد</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h3>معلومات</h3>
+                <ul class="footer-links">
+                    <li><a href="about.html">من نحن</a></li>
+                    <li><a href="privacy.html">سياسة الخصوصية</a></li>
+                    <li><a href="terms.html">شروط الاستخدام</a></li>
+                    <li><a href="contact.html">اتصل بنا</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h3>الإعلانات</h3>
+                <div class="ad-space">
+                    <p>مساحة إعلانية</p>
+                    <small>للإعلان في الموقع، يرجى التواصل معنا</small>
+                </div>
+                <div class="newsletter">
+                    <p>اشترك في النشرة البريدية</p>
+                    <div class="newsletter-form">
+                        <input type="email" placeholder="بريدك الإلكتروني">
+                        <button type="submit"><i class="fas fa-paper-plane"></i></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2026 Mogame Code. جميع الحقوق محفوظة.</p>
+            <p>تم التطوير بواسطة <span class="highlight">Mogame Code Team</span></p>
+        </div>
+    </footer>
+
+    <!-- تأثيرات إضافية -->
+    <div class="background-effects">
+        <div class="effect effect-1"></div>
+        <div class="effect effect-2"></div>
+        <div class="effect effect-3"></div>
+    </div>
+
+    <script src="home.js"></script>
+</body>
+</html>

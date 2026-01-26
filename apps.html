@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mogame Code - التطبيقات</title>
+    <link rel="stylesheet" href="apps.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/x-icon" href="images/logo.png">
+</head>
+<body class="dark-mode">
+    <!-- شريط التنقل -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo-section">
+                <a href="index.html" class="logo-link">
+                    <img src="images/logo.png" alt="Mogame Code Logo" class="logo">
+                    <span class="site-name">Mogame Code</span>
+                </a>
+            </div>
+            
+            <div class="nav-links">
+                <a href="index.html" class="nav-link"><i class="fas fa-home"></i> الصفحة الرئيسية</a>
+                <a href="codes.html" class="nav-link"><i class="fas fa-code"></i> اكوادي</a>
+                <a href="apps.html" class="nav-link active"><i class="fas fa-mobile-alt"></i> التطبيقات</a>
+                <a href="games.html" class="nav-link"><i class="fas fa-gamepad"></i> الألعاب</a>
+                <a href="code_editor.html" class="nav-link"><i class="fas fa-edit"></i> محرر اكواد</a>
+                
+                <!-- زر تسجيل الدخول/الملف الشخصي -->
+                <div class="auth-section" id="authSection">
+                    <!-- سيتم تعبئته بواسطة JavaScript -->
+                </div>
+            </div>
+            
+            <button class="menu-toggle" id="menuToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- المحتوى الرئيسي -->
+    <main class="main-content">
+        <!-- قسم العناوين -->
+        <section class="hero-section">
+            <div class="hero-content">
+                <h1 class="hero-title">تطبيقات <span class="highlight">Mogame</span></h1>
+                <p class="hero-subtitle">اكتشف مجموعة متنوعة من التطبيقات المفيدة والمميزة للجوال والويب</p>
+                
+                <!-- شريط البحث -->
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="searchInput" placeholder="ابحث عن تطبيق...">
+                    <button class="search-btn" id="searchBtn">بحث</button>
+                </div>
+                
+                <!-- عوامل التصفية -->
+                <div class="filters">
+                    <button class="filter-btn active" data-filter="all">الكل</button>
+                    <button class="filter-btn" data-filter="android">أندرويد</button>
+                    <button class="filter-btn" data-filter="ios">iOS</button>
+                    <button class="filter-btn" data-filter="windows">ويندوز</button>
+                    <button class="filter-btn" data-filter="web">ويب</button>
+                    <button class="filter-btn" data-filter="productivity">إنتاجية</button>
+                    <button class="filter-btn" data-filter="utility">أدوات</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- قسم الإعلانات العلوية -->
+        <section class="top-ads">
+            <div class="ad-container">
+                <div class="ad-banner ad-large">
+                    <h3>مساحة إعلانية مميزة</h3>
+                    <p>للإعلان عن تطبيقك هنا، تواصل معنا</p>
+                    <a href="contact.html" class="ad-contact">اتصل بنا للإعلان</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- قسم التطبيقات -->
+        <section class="apps-section">
+            <div class="section-header">
+                <h2 class="section-title">أحدث التطبيقات</h2>
+                <p class="section-subtitle">تطبيقات حديثة ومميزة جاهزة للتحميل</p>
+            </div>
+            
+            <!-- شبكة التطبيقات -->
+            <div class="apps-grid" id="appsGrid">
+                <!-- سيتم تعبئته بواسطة JavaScript -->
+            </div>
+            
+            <!-- حالة التحميل -->
+            <div class="loading-state hidden" id="loadingState">
+                <div class="spinner"></div>
+                <p>جاري تحميل التطبيقات...</p>
+            </div>
+            
+            <!-- رسالة عدم وجود تطبيقات -->
+            <div class="no-apps hidden" id="noApps">
+                <i class="fas fa-mobile-alt"></i>
+                <h3>لا توجد تطبيقات متاحة حالياً</h3>
+                <p>سيتم إضافة تطبيقات جديدة قريباً. تابعنا للحصول على التحديثات.</p>
+            </div>
+        </section>
+
+        <!-- قسم التطبيقات المميزة -->
+        <section class="featured-section">
+            <div class="section-header">
+                <h2 class="section-title">تطبيقات <span class="highlight">مميزة</span></h2>
+                <p class="section-subtitle">أفضل التطبيقات التي نوصي بها</p>
+            </div>
+            
+            <div class="featured-slider" id="featuredSlider">
+                <!-- سيتم تعبئته بواسطة JavaScript -->
+            </div>
+        </section>
+
+        <!-- قسم الإعلانات السفلية -->
+        <section class="bottom-ads">
+            <div class="ad-container">
+                <div class="ad-banner">
+                    <h3>عرض خاص للمطورين</h3>
+                    <p>انشر تطبيقك على موقعنا ووصل إلى آلاف المستخدمين</p>
+                    <a href="contact.html" class="ad-btn">نشر التطبيق</a>
+                </div>
+                <div class="ad-banner">
+                    <h3>حصرياً على Mogame</h3>
+                    <p>تطبيقات حصرية لا تجدها في أي مكان آخر</p>
+                    <a href="#featured" class="ad-btn">استعرض الحصريات</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- قسم الفئات -->
+        <section class="categories-section">
+            <div class="section-header">
+                <h2 class="section-title">فئات <span class="highlight">التطبيقات</span></h2>
+                <p class="section-subtitle">تصفح التطبيقات حسب الفئة المفضلة لديك</p>
+            </div>
+            
+            <div class="categories-grid">
+                <div class="category-card" data-category="productivity">
+                    <div class="category-icon">
+                        <i class="fas fa-briefcase"></i>
+                    </div>
+                    <h3>إنتاجية</h3>
+                    <p>تطبيقات لزيادة إنتاجيتك</p>
+                    <span class="app-count">15 تطبيق</span>
+                </div>
+                
+                <div class="category-card" data-category="utility">
+                    <div class="category-icon">
+                        <i class="fas fa-tools"></i>
+                    </div>
+                    <h3>أدوات</h3>
+                    <p>أدوات مفيدة للحياة اليومية</p>
+                    <span class="app-count">22 تطبيق</span>
+                </div>
+                
+                <div class="category-card" data-category="education">
+                    <div class="category-icon">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <h3>تعليمية</h3>
+                    <p>تطبيقات لتحسين مهاراتك</p>
+                    <span class="app-count">18 تطبيق</span>
+                </div>
+                
+                <div class="category-card" data-category="entertainment">
+                    <div class="category-icon">
+                        <i class="fas fa-gamepad"></i>
+                    </div>
+                    <h3>ترفيهية</h3>
+                    <p>تطبيقات للتسلية والترفيه</p>
+                    <span class="app-count">25 تطبيق</span>
+                </div>
+                
+                <div class="category-card" data-category="social">
+                    <div class="category-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3>اجتماعية</h3>
+                    <p>تطبيقات للتواصل الاجتماعي</p>
+                    <span class="app-count">12 تطبيق</span>
+                </div>
+                
+                <div class="category-card" data-category="business">
+                    <div class="category-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>أعمال</h3>
+                    <p>تطبيقات للأعمال والشركات</p>
+                    <span class="app-count">10 تطبيق</span>
+                </div>
+            </div>
+        </section>
+    </main>
+
+   <!-- الفوتر -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Mogame Code</h3>
+                <p>منصة متكاملة لتطوير الأكواد، التطبيقات والألعاب الرقمية. نقدم حلولاً تقنية مبتكرة تلبي احتياجات المستخدمين.</p>
+                <div class="footer-social">
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-section">
+                <h3>الصفحات</h3>
+                <ul class="footer-links">
+                    <li><a href="index.html">الصفحة الرئيسية</a></li>
+                    <li><a href="codes.html">أكوادي</a></li>
+                    <li><a href="apps.html">التطبيقات</a></li>
+                    <li><a href="games.html">الألعاب</a></li>
+                    <li><a href="code_editor.html">محرر الأكواد</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h3>معلومات</h3>
+                <ul class="footer-links">
+                    <li><a href="about.html">من نحن</a></li>
+                    <li><a href="privacy.html">سياسة الخصوصية</a></li>
+                    <li><a href="terms.html">شروط الاستخدام</a></li>
+                    <li><a href="contact.html">اتصل بنا</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h3>الإعلانات</h3>
+                <div class="ad-space">
+                    <p>مساحة إعلانية</p>
+                    <small>للإعلان في الموقع، يرجى التواصل معنا</small>
+                </div>
+                <div class="newsletter">
+                    <p>اشترك في النشرة البريدية</p>
+                    <div class="newsletter-form">
+                        <input type="email" placeholder="بريدك الإلكتروني">
+                        <button type="submit"><i class="fas fa-paper-plane"></i></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2026 Mogame Code. جميع الحقوق محفوظة.</p>
+            <p>تم التطوير بواسطة <span class="highlight">Mogame Code Team</span></p>
+        </div>
+    </footer>
+
+    <!-- تأثيرات الخلفية -->
+    <div class="background-effects">
+        <div class="effect effect-1"></div>
+        <div class="effect effect-2"></div>
+        <div class="effect effect-3"></div>
+    </div>
+
+    <!-- أكواد JavaScript للتطبيقات -->
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // التحقق من حالة تسجيل الدخول
+        function checkAuth() {
+            try {
+                const loggedInUser = localStorage.getItem('loggedInUser') || 
+                                    sessionStorage.getItem('loggedInUser');
+                return loggedInUser ? JSON.parse(loggedInUser) : null;
+            } catch (error) {
+                return null;
+            }
+        }
+
+        // تهيئة شريط التنقل
+        function initNavigation(user) {
+            const authSection = document.getElementById('authSection');
+            if (!authSection) return;
+            
+            if (user) {
+                authSection.innerHTML = `
+                    <div class="user-profile">
+                        <div class="user-avatar">
+                            <i class="fas fa-user-circle"></i>
+                        </div>
+                        <span class="username">${user.name || 'مستخدم'}</span>
+                        <div class="user-dropdown">
+                            <div class="user-info">
+                                <p><strong>البريد:</strong> <span>${user.email}</span></p>
+                            </div>
+                            <a href="#" class="logout-btn" id="logoutBtn">تسجيل الخروج</a>
+                        </div>
+                    </div>
+                `;
+                
+                document.getElementById('logoutBtn').addEventListener('click', function(e) {
+                    e.preventDefault();
+                    localStorage.removeItem('loggedInUser');
+                    sessionStorage.removeItem('loggedInUser');
+                    location.reload();
+                });
+            } else {
+                authSection.innerHTML = `
+                    <a href="login.html?redirect=apps.html" class="login-btn">
+                        <i class="fas fa-sign-in-alt"></i> تسجيل الدخول
+                    </a>
+                `;
+            }
+            
+            // تهيئة قائمة التنقل للموبايل
+            const menuToggle = document.getElementById('menuToggle');
+            const navLinks = document.querySelector('.nav-links');
+            
+            if (menuToggle && navLinks) {
+                menuToggle.addEventListener('click', function() {
+                    navLinks.classList.toggle('active');
+                    menuToggle.innerHTML = navLinks.classList.contains('active') 
+                        ? '<i class="fas fa-times"></i>' 
+                        : '<i class="fas fa-bars"></i>';
+                });
+                
+                document.querySelectorAll('.nav-link').forEach(link => {
+                    link.addEventListener('click', () => {
+                        navLinks.classList.remove('active');
+                        menuToggle.innerHTML = '<i class="fas fa-bars"></i>';
+                    });
+                });
+            }
+        }
+
+        // توليد النجوم للتقييم
+        function generateStars(rating) {
+            const fullStars = Math.floor(rating);
+            const halfStar = rating % 1 >= 0.5;
+            const emptyStars = 5 - fullStars - (halfStar ? 1 : 0);
+            
+            let stars = '';
+            for (let i = 0; i < fullStars; i++) stars += '<i class="fas fa-star"></i>';
+            if (halfStar) stars += '<i class="fas fa-star-half-alt"></i>';
+            for (let i = 0; i < emptyStars; i++) stars += '<i class="far fa-star"></i>';
+            return stars;
+        }
+
+        // عرض التطبيقات
+        function displayApps() {
+            const appsGrid = document.getElementById('appsGrid');
+            const loadingState = document.getElementById('loadingState');
+            const noApps = document.getElementById('noApps');
+            
+            if (!appsGrid) return;
+            
+            // إخفاء حالة التحميل
+            if (loadingState) loadingState.classList.add('hidden');
+            
+            // بيانات التطبيقات التجريبية
+            const apps = [
+                {
+                    id: 1,
+                    name: 'Mogame Code Editor',
+                    description: 'محرر أكواد متكامل يدعم لغات متعددة مع خيارات تخصيص متنوعة',
+                    image: 'images/default-app.jpg',
+                    platforms: ['android', 'web'],
+                    category: 'utility',
+                    rating: 4.8,
+                    downloads: '50K+',
+                    featured: true
+                },
+                {
+                    id: 2,
+                    name: 'Photo Editor Pro',
+                    description: 'تطبيق تحرير الصور الاحترافي مع تأثيرات متقدمة',
+                    image: 'images/default-app.jpg',
+                    platforms: ['android', 'ios'],
+                    category: 'productivity',
+                    rating: 4.6,
+                    downloads: '35K+',
+                    featured: false
+                },
+                {
+                    id: 3,
+                    name: 'Task Manager',
+                    description: 'إدارة المهام اليومية بسهولة مع تذكيرات ذكية',
+                    image: 'images/default-app.jpg',
+                    platforms: ['android', 'windows'],
+                    category: 'productivity',
+                    rating: 4.7,
+                    downloads: '28K+',
+                    featured: true
+                },
+                {
+                    id: 4,
+                    name: 'Weather Forecast',
+                    description: 'تطبيق تنبؤات الطبق مع معلومات دقيقة ومحدثة',
+                    image: 'images/default-app.jpg',
+                    platforms: ['android', 'ios', 'web'],
+                    category: 'utility',
+                    rating: 4.5,
+                    downloads: '42K+',
+                    featured: false
+                },
+                {
+                    id: 5,
+                    name: 'Language Learning',
+                    description: 'تعلم لغات جديدة بطريقة تفاعلية وسهلة',
+                    image: 'images/default-app.jpg',
+                    platforms: ['android', 'ios'],
+                    category: 'education',
+                    rating: 4.9,
+                    downloads: '65K+',
+                    featured: true
+                },
+                {
+                    id: 6,
+                    name: 'Finance Tracker',
+                    description: 'تتبع مصاريفك وإدارة ميزانيتك بذكاء',
+                    image: 'images/default-app.jpg',
+                    platforms: ['android', 'ios', 'web'],
+                    category: 'business',
+                    rating: 4.4,
+                    downloads: '22K+',
+                    featured: false
+                },
+                {
+                    id: 7,
+                    name: 'Music Player Pro',
+                    description: 'مشغل موسيقى مع دعم جميع الصيغ وميزات متقدمة',
+                    image: 'images/default-app.jpg',
+                    platforms: ['android', 'ios', 'windows'],
+                    category: 'entertainment',
+                    rating: 4.7,
+                    downloads: '55K+',
+                    featured: true
+                },
+                {
+                    id: 8,
+                    name: 'Social Connect',
+                    description: 'ربط جميع حساباتك الاجتماعية في مكان واحد',
+                    image: 'images/default-app.jpg',
+                    platforms: ['android', 'ios', 'web'],
+                    category: 'social',
+                    rating: 4.3,
+                    downloads: '30K+',
+                    featured: false
+                }
+            ];
+            
+            let html = '';
+            apps.forEach(app => {
+                const platformTags = app.platforms.map(platform => 
+                    `<span class="platform-tag">${platform}</span>`
+                ).join('');
+                
+                const featuredBadge = app.featured ? 
+                    '<span class="app-featured">مميز</span>' : '';
+                
+                html += `
+                    <div class="app-card" data-category="${app.category}" data-platforms="${app.platforms.join(',')}">
+                        <div class="app-image">
+                            ${featuredBadge}
+                            <img src="${app.image}" alt="${app.name}" onerror="this.src='images/default-app.jpg'">
+                        </div>
+                        <div class="app-content">
+                            <div class="app-header">
+                                <div>
+                                    <h3 class="app-title">${app.name}</h3>
+                                    <div class="app-platform">
+                                        ${platformTags}
+                                    </div>
+                                </div>
+                            </div>
+                            <p class="app-description">${app.description}</p>
+                            <div class="app-meta">
+                                <div class="app-rating">
+                                    ${generateStars(app.rating)}
+                                    <span>(${app.downloads})</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            appsGrid.innerHTML = html;
+            
+            // إضافة أحداث النقر على البطاقات
+            document.querySelectorAll('.app-card').forEach(card => {
+                card.addEventListener('click', function() {
+                    const appId = apps.find(app => app.name === this.querySelector('.app-title').textContent)?.id || 1;
+                    window.location.href = `app_details.html?id=${appId}`;
+                });
+            });
+            
+            // إخفاء رسالة عدم وجود تطبيقات
+            if (noApps) noApps.classList.add('hidden');
+            
+            // تهيئة البحث والتصفية
+            initSearchAndFilter(apps);
+            
+            // تحميل التطبيقات المميزة
+            loadFeaturedApps(apps);
+        }
+
+        // تحميل التطبيقات المميزة
+        function loadFeaturedApps(allApps) {
+            const featuredSlider = document.getElementById('featuredSlider');
+            if (!featuredSlider) return;
+            
+            const featuredApps = allApps.filter(app => app.featured);
+            
+            let html = '';
+            featuredApps.forEach(app => {
+                html += `
+                    <div class="featured-app" data-app-id="${app.id}">
+                        <div class="app-image">
+                            <span class="app-featured">مميز</span>
+                            <img src="${app.image}" alt="${app.name}" onerror="this.src='images/default-app.jpg'">
+                        </div>
+                        <div class="app-content">
+                            <h3 class="app-title">${app.name}</h3>
+                            <p class="app-description">${app.description}</p>
+                            <div class="app-meta">
+                                <div class="app-rating">
+                                    ${generateStars(app.rating)}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            featuredSlider.innerHTML = html;
+            
+            // إضافة أحداث النقر على التطبيقات المميزة
+            document.querySelectorAll('.featured-app').forEach(card => {
+                card.addEventListener('click', function() {
+                    const appId = this.dataset.appId;
+                    window.location.href = `app_details.html?id=${appId}`;
+                });
+            });
+        }
+
+        // تهيئة البحث والتصفية
+        function initSearchAndFilter(apps) {
+            const searchInput = document.getElementById('searchInput');
+            const searchBtn = document.getElementById('searchBtn');
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            
+            // البحث
+            if (searchInput && searchBtn) {
+                searchBtn.addEventListener('click', performSearch);
+                searchInput.addEventListener('keypress', function(e) {
+                    if (e.key === 'Enter') performSearch();
+                });
+                
+                let searchTimeout;
+                searchInput.addEventListener('input', function() {
+                    clearTimeout(searchTimeout);
+                    searchTimeout = setTimeout(performSearch, 500);
+                });
+            }
+            
+            // التصفية
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    filterBtns.forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    const filter = this.dataset.filter;
+                    applyFilter(filter);
+                });
+            });
+            
+            function performSearch() {
+                const searchTerm = searchInput.value.trim().toLowerCase();
+                const appCards = document.querySelectorAll('.app-card');
+                
+                appCards.forEach(card => {
+                    const title = card.querySelector('.app-title').textContent.toLowerCase();
+                    const description = card.querySelector('.app-description').textContent.toLowerCase();
+                    
+                    if (title.includes(searchTerm) || description.includes(searchTerm)) {
+                        card.style.display = 'block';
+                        setTimeout(() => {
+                            card.style.opacity = '1';
+                            card.style.transform = 'translateY(0)';
+                        }, 100);
+                    } else {
+                        card.style.opacity = '0';
+                        card.style.transform = 'translateY(20px)';
+                        setTimeout(() => {
+                            card.style.display = 'none';
+                        }, 300);
+                    }
+                });
+            }
+            
+            function applyFilter(filter) {
+                const appCards = document.querySelectorAll('.app-card');
+                
+                appCards.forEach(card => {
+                    const category = card.dataset.category;
+                    const platforms = card.dataset.platforms.split(',');
+                    
+                    const showCard = filter === 'all' || 
+                                    category === filter ||
+                                    platforms.includes(filter);
+                    
+                    if (showCard) {
+                        card.style.display = 'block';
+                        setTimeout(() => {
+                            card.style.opacity = '1';
+                            card.style.transform = 'translateY(0)';
+                        }, 100);
+                    } else {
+                        card.style.opacity = '0';
+                        card.style.transform = 'translateY(20px)';
+                        setTimeout(() => {
+                            card.style.display = 'none';
+                        }, 300);
+                    }
+                });
+            }
+        }
+
+        // تهيئة تأثيرات الفئات
+        function initCategoryEffects() {
+            document.querySelectorAll('.category-card').forEach(card => {
+                card.addEventListener('click', function() {
+                    const category = this.dataset.category;
+                    const filterBtn = document.querySelector(`.filter-btn[data-filter="${category}"]`);
+                    if (filterBtn) {
+                        filterBtn.click();
+                        document.querySelector('.apps-section').scrollIntoView({
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+        }
+
+        // تهيئة الصفحة
+        const user = checkAuth();
+        initNavigation(user);
+        displayApps();
+        initCategoryEffects();
+        
+        // تأثيرات الظهور
+        setTimeout(() => {
+            document.body.style.opacity = '1';
+        }, 100);
+    });
+    </script>
+</body>
+</html>

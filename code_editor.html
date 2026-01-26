@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mogame Code - محرر الأكواد</title>
+    <link rel="stylesheet" href="code_editor.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.0/codemirror.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.0/theme/dracula.min.css">
+    <link rel="icon" type="image/x-icon" href="images/logo.png">
+</head>
+<body class="dark-mode">
+    <!-- شريط التنقل -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo-section">
+                <a href="index.html" class="logo-link">
+                    <img src="images/logo.png" alt="Mogame Code Logo" class="logo">
+                    <span class="site-name">Mogame Code</span>
+                </a>
+            </div>
+            
+            <div class="nav-links">
+                <a href="index.html" class="nav-link"><i class="fas fa-home"></i> الصفحة الرئيسية</a>
+                <a href="codes.html" class="nav-link"><i class="fas fa-code"></i> اكوادي</a>
+                <a href="apps.html" class="nav-link"><i class="fas fa-mobile-alt"></i> التطبيقات</a>
+                <a href="games.html" class="nav-link"><i class="fas fa-gamepad"></i> الألعاب</a>
+                <a href="code_editor.html" class="nav-link active"><i class="fas fa-edit"></i> محرر اكواد</a>
+                
+                <!-- زر تسجيل الدخول/الملف الشخصي -->
+                <div class="auth-section" id="authSection">
+                    <!-- سيتم تعبئته بواسطة JavaScript -->
+                </div>
+            </div>
+            
+            <button class="menu-toggle" id="menuToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- المحتوى الرئيسي -->
+    <main class="main-content">
+        <!-- قسم العنوان -->
+        <section class="hero-section">
+            <div class="hero-content">
+                <h1 class="hero-title">محرر <span class="highlight">الأكواد</span></h1>
+                <p class="hero-subtitle">اختبر واعرض أكوادك مباشرة في المتصفح مع معاينة فورية</p>
+                
+                <!-- خيارات المحرر -->
+                <div class="editor-options">
+                    <div class="option-card" id="singleMode">
+                        <div class="option-icon">
+                            <i class="fas fa-file-code"></i>
+                        </div>
+                        <h3>كود واحد</h3>
+                        <p>عندما يكون لديك كود HTML واحد يحتوي على CSS و JavaScript معاً</p>
+                        <button class="option-btn" data-mode="single">اختر هذا الخيار</button>
+                    </div>
+                    
+                    <div class="option-card" id="multiMode">
+                        <div class="option-icon">
+                            <i class="fas fa-folder-open"></i>
+                        </div>
+                        <h3>ثلاثة أكواد منفصلة</h3>
+                        <p>عندما يكون لديك HTML و CSS و JavaScript في ملفات منفصلة</p>
+                        <button class="option-btn" data-mode="multi">اختر هذا الخيار</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- قسم محرر الأكواد -->
+        <section class="editor-section">
+            <div class="editor-container">
+                <!-- شريط التحكم -->
+                <div class="editor-controls">
+                    <div class="controls-left">
+                        <button class="control-btn active" id="htmlTab" data-tab="html">
+                            <i class="fab fa-html5"></i> HTML
+                        </button>
+                        <button class="control-btn" id="cssTab" data-tab="css">
+                            <i class="fab fa-css3-alt"></i> CSS
+                        </button>
+                        <button class="control-btn" id="jsTab" data-tab="js">
+                            <i class="fab fa-js-square"></i> JavaScript
+                        </button>
+                        
+                        <!-- زر تبديل الوضع -->
+                        <div class="mode-switcher">
+                            <span class="mode-label">وضع المحرر:</span>
+                            <div class="switch">
+                                <input type="checkbox" id="editorModeToggle" checked>
+                                <label for="editorModeToggle">
+                                    <span class="switch-label">مدمج</span>
+                                    <span class="switch-handle"></span>
+                                    <span class="switch-label">منفصل</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="controls-right">
+                        <button class="control-btn run-btn" id="runBtn">
+                            <i class="fas fa-play"></i> تشغيل الكود
+                        </button>
+                        <button class="control-btn clear-btn" id="clearBtn">
+                            <i class="fas fa-trash"></i> مسح الكل
+                        </button>
+                        <button class="control-btn save-btn" id="saveBtn">
+                            <i class="fas fa-save"></i> حفظ الكود
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- منطقة المحرر -->
+                <div class="editor-area">
+                    <!-- المحرر المدمج (وضع الكود الواحد) -->
+                    <div class="editor-wrapper single-editor active" id="singleEditor">
+                        <div class="editor-header">
+                            <h3><i class="fas fa-file-code"></i> الكود الكامل (HTML مع CSS و JavaScript)</h3>
+                            <div class="editor-actions">
+                                <button class="action-btn" id="formatSingle">
+                                    <i class="fas fa-indent"></i> تنسيق الكود
+                                </button>
+                                <button class="action-btn" id="minifySingle">
+                                    <i class="fas fa-compress"></i> ضغط الكود
+                                </button>
+                            </div>
+                        </div>
+                        <div class="code-editor">
+                            <textarea id="singleCode" placeholder="أدخل الكود الكامل هنا (HTML مع CSS و JavaScript في نفس الملف)..."></textarea>
+                        </div>
+                    </div>
+                    
+                    <!-- المحررات المنفصلة (وضع الثلاثة أكواد) -->
+                    <div class="editor-wrapper multi-editor" id="multiEditor">
+                        <div class="editors-grid">
+                            <!-- محرر HTML -->
+                            <div class="editor-tab active" id="htmlEditorTab">
+                                <div class="editor-header">
+                                    <h3><i class="fab fa-html5"></i> كود HTML</h3>
+                                    <div class="editor-info">
+                                        <span class="line-count">0 أسطر</span>
+                                        <span class="char-count">0 حرف</span>
+                                    </div>
+                                </div>
+                                <div class="code-editor">
+                                    <textarea id="htmlCode" placeholder="أدخل كود HTML هنا..."></textarea>
+                                </div>
+                            </div>
+                            
+                            <!-- محرر CSS -->
+                            <div class="editor-tab" id="cssEditorTab">
+                                <div class="editor-header">
+                                    <h3><i class="fab fa-css3-alt"></i> كود CSS</h3>
+                                    <div class="editor-info">
+                                        <span class="line-count">0 أسطر</span>
+                                        <span class="char-count">0 حرف</span>
+                                    </div>
+                                </div>
+                                <div class="code-editor">
+                                    <textarea id="cssCode" placeholder="أدخل كود CSS هنا..."></textarea>
+                                </div>
+                            </div>
+                            
+                            <!-- محرر JavaScript -->
+                            <div class="editor-tab" id="jsEditorTab">
+                                <div class="editor-header">
+                                    <h3><i class="fab fa-js-square"></i> كود JavaScript</h3>
+                                    <div class="editor-info">
+                                        <span class="line-count">0 أسطر</span>
+                                        <span class="char-count">0 حرف</span>
+                                    </div>
+                                </div>
+                                <div class="code-editor">
+                                    <textarea id="jsCode" placeholder="أدخل كود JavaScript هنا..."></textarea>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- منطقة المعاينة -->
+                <div class="preview-section">
+                    <div class="preview-header">
+                        <h3><i class="fas fa-eye"></i> معاينة النتيجة</h3>
+                        <div class="preview-actions">
+                            <!-- أزرار تغيير حجم الشاشة -->
+                            <div class="screen-size">
+                                <button class="size-btn active" data-size="desktop">
+                                    <i class="fas fa-desktop"></i> كمبيوتر
+                                </button>
+                                <button class="size-btn" data-size="tablet">
+                                    <i class="fas fa-tablet-alt"></i> تابلت
+                                </button>
+                                <button class="size-btn" data-size="mobile">
+                                    <i class="fas fa-mobile-alt"></i> هاتف
+                                </button>
+                            </div>
+                            
+                            <button class="action-btn refresh-btn" id="refreshPreview">
+                                <i class="fas fa-redo"></i> تحديث
+                            </button>
+                            <button class="action-btn fullscreen-btn" id="toggleFullscreen">
+                                <i class="fas fa-expand"></i> ملء الشاشة
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="preview-container">
+                        <!-- مؤشر تحميل -->
+                        <div class="preview-loading" id="previewLoading">
+                            <div class="spinner"></div>
+                            <p>جاري تحميل المعاينة...</p>
+                        </div>
+                        
+                        <!-- إطار المعاينة -->
+                        <div class="preview-frame-container">
+                            <div class="device-frame desktop-frame active" id="desktopFrame">
+                                <div class="device-header">
+                                    <div class="device-buttons">
+                                        <span class="device-btn close"></span>
+                                        <span class="device-btn minimize"></span>
+                                        <span class="device-btn maximize"></span>
+                                    </div>
+                                    <div class="device-url">https://mogame-code.com/preview</div>
+                                </div>
+                                <iframe id="previewFrame" class="preview-frame"></iframe>
+                            </div>
+                            
+                            <div class="device-frame tablet-frame" id="tabletFrame">
+                                <div class="device-body">
+                                    <div class="tablet-screen">
+                                        <iframe id="previewFrameTablet" class="preview-frame"></iframe>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="device-frame mobile-frame" id="mobileFrame">
+                                <div class="device-body">
+                                    <div class="mobile-notch"></div>
+                                    <div class="mobile-screen">
+                                        <iframe id="previewFrameMobile" class="preview-frame"></iframe>
+                                    </div>
+                                    <div class="mobile-home"></div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- معلومات المعاينة -->
+                        <div class="preview-info">
+                            <div class="info-item">
+                                <i class="fas fa-code"></i>
+                                <span>أسطر الكود: <strong id="totalLines">0</strong></span>
+                            </div>
+                            <div class="info-item">
+                                <i class="fas fa-clock"></i>
+                                <span>آخر تحديث: <strong id="lastUpdate">--:--</strong></span>
+                            </div>
+                            <div class="info-item">
+                                <i class="fas fa-memory"></i>
+                                <span>حجم الكود: <strong id="codeSize">0 KB</strong></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- قسم الأمثلة الجاهزة -->
+        <section class="examples-section">
+            <div class="section-header">
+                <h2 class="section-title">أمثلة <span class="highlight">جاهزة</span></h2>
+                <p class="section-subtitle">جرب هذه الأمثلة للبدء بسرعة</p>
+            </div>
+            
+            <div class="examples-grid">
+                <div class="example-card" data-example="hello">
+                    <div class="example-icon">
+                        <i class="fas fa-hand-wave"></i>
+                    </div>
+                    <h3>مرحباً بالعالم</h3>
+                    <p>نص ترحيبي بسيط مع تأثيرات CSS</p>
+                    <button class="example-btn" data-example="hello">تحميل المثال</button>
+                </div>
+                
+                <div class="example-card" data-example="calculator">
+                    <div class="example-icon">
+                        <i class="fas fa-calculator"></i>
+                    </div>
+                    <h3>آلة حاسبة</h3>
+                    <p>آلة حاسبة وظيفية كاملة</p>
+                    <button class="example-btn" data-example="calculator">تحميل المثال</button>
+                </div>
+                
+                <div class="example-card" data-example="clock">
+                    <div class="example-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <h3>ساعة رقمية</h3>
+                    <p>ساعة تعرض الوقت الحالي</p>
+                    <button class="example-btn" data-example="clock">تحميل المثال</button>
+                </div>
+                
+                <div class="example-card" data-example="form">
+                    <div class="example-icon">
+                        <i class="fas fa-edit"></i>
+                    </div>
+                    <h3>نموذج تسجيل</h3>
+                    <p>نموذج تسجيل دخول متكامل</p>
+                    <button class="example-btn" data-example="form">تحميل المثال</button>
+                </div>
+                
+                <div class="example-card" data-example="slideshow">
+                    <div class="example-icon">
+                        <i class="fas fa-images"></i>
+                    </div>
+                    <h3>عرض الشرائح</h3>
+                    <p>عرض صور مع انتقالات</p>
+                    <button class="example-btn" data-example="slideshow">تحميل المثال</button>
+                </div>
+                
+                <div class="example-card" data-example="game">
+                    <div class="example-icon">
+                        <i class="fas fa-gamepad"></i>
+                    </div>
+                    <h3>لعبة بسيطة</h3>
+                    <p>لعبة تلوين النقاط</p>
+                    <button class="example-btn" data-example="game">تحميل المثال</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- قسم التعليمات -->
+        <section class="instructions-section">
+            <div class="section-header">
+                <h2 class="section-title">كيفية <span class="highlight">الاستخدام</span></h2>
+                <p class="section-subtitle">دليل سريع لاستخدام محرر الأكواد</p>
+            </div>
+            
+            <div class="instructions-steps">
+                <div class="step-card">
+                    <div class="step-number">1</div>
+                    <h3>اختر وضع المحرر</h3>
+                    <p>اختر بين وضع الكود الواحد أو وضع الثلاثة أكواد المنفصلة حسب احتياجك</p>
+                </div>
+                
+                <div class="step-card">
+                    <div class="step-number">2</div>
+                    <h3>أدخل الكود</h3>
+                    <p>اكتب أو الصق الكود في المنطقة المخصصة. يمكنك استخدام الأمثلة الجاهزة للبدء</p>
+                </div>
+                
+                <div class="step-card">
+                    <div class="step-number">3</div>
+                    <h3>اضغط على تشغيل</h3>
+                    <p>انقر على زر "تشغيل الكود" لرؤية النتيجة في قسم المعاينة</p>
+                </div>
+                
+                <div class="step-card">
+                    <div class="step-number">4</div>
+                    <h3>غير حجم الشاشة</h3>
+                    <p>اختبر كيف سيظهر الكود على أجهزة الكمبيوتر، التابلت، والهواتف</p>
+                </div>
+                
+                <div class="step-card">
+                    <div class="step-number">5</div>
+                    <h3>حفظ الكود</h3>
+                    <p>احفظ الكود على جهازك للرجوع إليه لاحقاً</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- الفوتر -->
+    <footer class="footer">
+        <div class="footer-content">
+            <!-- نفس الفوتر من index.html -->
+        </div>
+    </footer>
+
+    <!-- تأثيرات الخلفية -->
+    <div class="background-effects">
+        <div class="effect effect-1"></div>
+        <div class="effect effect-2"></div>
+        <div class="effect effect-3"></div>
+    </div>
+
+    <!-- نافذة حفظ الكود -->
+    <div class="modal-overlay hidden" id="saveModal">
+        <div class="modal save-modal">
+            <div class="modal-header">
+                <h2>حفظ الكود</h2>
+                <button class="close-modal" id="closeSaveModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="save-form">
+                    <div class="form-group">
+                        <label for="fileName">
+                            <i class="fas fa-file"></i> اسم الملف
+                        </label>
+                        <input type="text" id="fileName" placeholder="مثال: مشروعي-الجديد">
+                        <span class="file-extension">.html</span>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="fileDescription">
+                            <i class="fas fa-align-left"></i> وصف الملف (اختياري)
+                        </label>
+                        <textarea id="fileDescription" placeholder="وصف موجز للكود..."></textarea>
+                    </div>
+                    
+                    <div class="save-options">
+                        <label class="option-checkbox">
+                            <input type="checkbox" id="includeCSSJS" checked>
+                            <span class="checkmark"></span>
+                            تضمين CSS و JavaScript في ملف HTML
+                        </label>
+                        
+                        <label class="option-checkbox">
+                            <input type="checkbox" id="minifyCode">
+                            <span class="checkmark"></span>
+                            ضغط الكود قبل الحفظ
+                        </label>
+                    </div>
+                    
+                    <div class="save-buttons">
+                        <button class="save-cancel" id="cancelSave">إلغاء</button>
+                        <button class="save-confirm" id="confirmSave">
+                            <i class="fas fa-download"></i> حفظ الكود
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- مكتبات CodeMirror -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.0/codemirror.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.0/mode/xml/xml.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.0/mode/css/css.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.0/mode/javascript/javascript.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.0/mode/htmlmixed/htmlmixed.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.0/addon/edit/closetag.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.0/addon/edit/matchbrackets.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.0/addon/selection/active-line.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.0/addon/fold/foldcode.min.js"></script>
+    
+    <script src="code_editor.js"></script>
+</body>
+</html>

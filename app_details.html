@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mogame Code - تفاصيل التطبيق</title>
+    <link rel="stylesheet" href="apps.css">
+    <link rel="stylesheet" href="code_details.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/x-icon" href="images/logo.png">
+    <style>
+        /* أنماط إضافية لصفحة تفاصيل التطبيق */
+        .app-platform-tags {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin: 15px 0;
+        }
+        
+        .platform-tag-large {
+            padding: 8px 16px;
+            background: rgba(0, 168, 255, 0.1);
+            color: var(--secondary-color);
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            border: 1px solid rgba(0, 168, 255, 0.2);
+        }
+        
+        .app-screenshot {
+            margin: 30px 0;
+            text-align: center;
+        }
+        
+        .app-screenshot img {
+            max-width: 100%;
+            border-radius: 15px;
+            border: 2px solid var(--card-border);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+    </style>
+</head>
+<body class="dark-mode">
+    <!-- شريط التنقل -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo-section">
+                <a href="index.html" class="logo-link">
+                    <img src="images/logo.png" alt="Mogame Code Logo" class="logo">
+                    <span class="site-name">Mogame Code</span>
+                </a>
+            </div>
+            
+            <div class="nav-links">
+                <a href="index.html" class="nav-link"><i class="fas fa-home"></i> الصفحة الرئيسية</a>
+                <a href="codes.html" class="nav-link"><i class="fas fa-code"></i> اكوادي</a>
+                <a href="apps.html" class="nav-link active"><i class="fas fa-mobile-alt"></i> التطبيقات</a>
+                <a href="games.html" class="nav-link"><i class="fas fa-gamepad"></i> الألعاب</a>
+                <a href="code_editor.html" class="nav-link"><i class="fas fa-edit"></i> محرر اكواد</a>
+                
+                <!-- زر تسجيل الدخول/الملف الشخصي -->
+                <div class="auth-section" id="authSection">
+                    <!-- سيتم تعبئته بواسطة JavaScript -->
+                </div>
+            </div>
+            
+            <button class="menu-toggle" id="menuToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- المحتوى الرئيسي -->
+    <main class="main-content">
+        <!-- تفاصيل التطبيق -->
+        <section class="code-details-section">
+            <div class="container">
+                <!-- زر العودة -->
+                <a href="apps.html" class="back-btn">
+                    <i class="fas fa-arrow-right"></i> العودة للتطبيقات
+                </a>
+                
+                <!-- محتوى التطبيق -->
+                <div class="code-details-content" id="appDetails">
+                    <!-- سيتم تعبئته بواسطة JavaScript -->
+                </div>
+                
+                <!-- حالة التحميل -->
+                <div class="loading-state" id="loadingState">
+                    <div class="spinner"></div>
+                    <p>جاري تحميل تفاصيل التطبيق...</p>
+                </div>
+                
+                <!-- رسالة خطأ -->
+                <div class="error-state hidden" id="errorState">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <h3>عذراً، حدث خطأ</h3>
+                    <p>تعذر تحميل تفاصيل التطبيق. يرجى المحاولة مرة أخرى.</p>
+                    <a href="apps.html" class="retry-btn">العودة للتطبيقات</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- الفوتر -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Mogame Code</h3>
+                <p>منصة متكاملة لتطوير الأكواد، التطبيقات والألعاب الرقمية. نقدم حلولاً تقنية مبتكرة تلبي احتياجات المستخدمين.</p>
+                <div class="footer-social">
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-section">
+                <h3>الصفحات</h3>
+                <ul class="footer-links">
+                    <li><a href="index.html">الصفحة الرئيسية</a></li>
+                    <li><a href="codes.html">أكوادي</a></li>
+                    <li><a href="apps.html">التطبيقات</a></li>
+                    <li><a href="games.html">الألعاب</a></li>
+                    <li><a href="code_editor.html">محرر الأكواد</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h3>معلومات</h3>
+                <ul class="footer-links">
+                    <li><a href="about.html">من نحن</a></li>
+                    <li><a href="privacy.html">سياسة الخصوصية</a></li>
+                    <li><a href="terms.html">شروط الاستخدام</a></li>
+                    <li><a href="contact.html">اتصل بنا</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h3>الإعلانات</h3>
+                <div class="ad-space">
+                    <p>مساحة إعلانية</p>
+                    <small>للإعلان في الموقع، يرجى التواصل معنا</small>
+                </div>
+                <div class="newsletter">
+                    <p>اشترك في النشرة البريدية</p>
+                    <div class="newsletter-form">
+                        <input type="email" placeholder="بريدك الإلكتروني">
+                        <button type="submit"><i class="fas fa-paper-plane"></i></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2026 Mogame Code. جميع الحقوق محفوظة.</p>
+            <p>تم التطوير بواسطة <span class="highlight">Mogame Code Team</span></p>
+        </div>
+    </footer>
+
+
+    <!-- تأثيرات الخلفية -->
+    <div class="background-effects">
+        <div class="effect effect-1"></div>
+        <div class="effect effect-2"></div>
+        <div class="effect effect-3"></div>
+    </div>
+
+    <script src="app_details.js"></script>
+</body>
+</html>

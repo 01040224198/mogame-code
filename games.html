@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mogame Code - الألعاب</title>
+    <link rel="stylesheet" href="games.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/x-icon" href="images/logo.png">
+</head>
+<body class="dark-mode">
+    <!-- شريط التنقل -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo-section">
+                <a href="index.html" class="logo-link">
+                    <img src="images/logo.png" alt="Mogame Code Logo" class="logo">
+                    <span class="site-name">Mogame Code</span>
+                </a>
+            </div>
+            
+            <div class="nav-links">
+                <a href="index.html" class="nav-link"><i class="fas fa-home"></i> الصفحة الرئيسية</a>
+                <a href="codes.html" class="nav-link"><i class="fas fa-code"></i> اكوادي</a>
+                <a href="apps.html" class="nav-link"><i class="fas fa-mobile-alt"></i> التطبيقات</a>
+                <a href="games.html" class="nav-link active"><i class="fas fa-gamepad"></i> الألعاب</a>
+                <a href="code_editor.html" class="nav-link"><i class="fas fa-edit"></i> محرر اكواد</a>
+                
+                <!-- زر تسجيل الدخول/الملف الشخصي -->
+                <div class="auth-section" id="authSection">
+                    <!-- سيتم تعبئته بواسطة JavaScript -->
+                </div>
+            </div>
+            
+            <button class="menu-toggle" id="menuToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- المحتوى الرئيسي -->
+    <main class="main-content">
+        <!-- قسم العناوين -->
+        <section class="hero-section">
+            <div class="hero-content">
+                <h1 class="hero-title">ألعاب <span class="highlight">Mogame</span></h1>
+                <p class="hero-subtitle">استمتع بمجموعة رائعة من الألعاب الممتعة والمسلية للجوال والكمبيوتر</p>
+                
+                <!-- شريط البحث -->
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="searchInput" placeholder="ابحث عن لعبة...">
+                    <button class="search-btn" id="searchBtn">بحث</button>
+                </div>
+                
+                <!-- عوامل التصفية -->
+                <div class="filters">
+                    <button class="filter-btn active" data-filter="all">الكل</button>
+                    <button class="filter-btn" data-filter="action">أكشن</button>
+                    <button class="filter-btn" data-filter="adventure">مغامرة</button>
+                    <button class="filter-btn" data-filter="puzzle">ألغاز</button>
+                    <button class="filter-btn" data-filter="strategy">إستراتيجية</button>
+                    <button class="filter-btn" data-filter="racing">سباقات</button>
+                    <button class="filter-btn" data-filter="sports">رياضية</button>
+                    <button class="filter-btn" data-filter="offline">بدون إنترنت</button>
+                </div>
+            </div>
+            
+            <!-- إحصائيات -->
+            <div class="stats-section">
+                <div class="stat-card">
+                    <i class="fas fa-gamepad"></i>
+                    <div>
+                        <h3>150+</h3>
+                        <p>لعبة متاحة</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-download"></i>
+                    <div>
+                        <h3>500K+</h3>
+                        <p>تحميل</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-star"></i>
+                    <div>
+                        <h3>4.8</h3>
+                        <p>متوسط التقييم</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-users"></i>
+                    <div>
+                        <h3>50K+</h3>
+                        <p>لاعب نشط</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- قسم الإعلانات العلوية -->
+        <section class="top-ads">
+            <div class="ad-container">
+                <div class="ad-banner ad-large game-ad">
+                    <h3><i class="fas fa-crown"></i> لعبة الشهر</h3>
+                    <h2>مغامرة الفضاء</h2>
+                    <p>انطلق في رحلة فضائية مثيرة مع أفضل لعبة لهذا الشهر</p>
+                    <a href="#featured" class="ad-btn">العب الآن</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- قسم الألعاب -->
+        <section class="games-section">
+            <div class="section-header">
+                <h2 class="section-title">أحدث <span class="highlight">الألعاب</span></h2>
+                <p class="section-subtitle">استمتع بأحدث الألعاب الإلكترونية المميزة</p>
+            </div>
+            
+            <!-- شبكة الألعاب -->
+            <div class="games-grid" id="gamesGrid">
+                <!-- سيتم تعبئته بواسطة JavaScript -->
+            </div>
+            
+            <!-- حالة التحميل -->
+            <div class="loading-state hidden" id="loadingState">
+                <div class="spinner"></div>
+                <p>جاري تحميل الألعاب...</p>
+            </div>
+            
+            <!-- رسالة عدم وجود ألعاب -->
+            <div class="no-games hidden" id="noGames">
+                <i class="fas fa-gamepad"></i>
+                <h3>لا توجد ألعاب متاحة حالياً</h3>
+                <p>سيتم إضافة ألعاب جديدة قريباً. تابعنا للحصول على التحديثات.</p>
+            </div>
+        </section>
+
+        <!-- قسم الألعاب المميزة -->
+        <section class="featured-section" id="featured">
+            <div class="section-header">
+                <h2 class="section-title">ألعاب <span class="highlight">مميزة</span></h2>
+                <p class="section-subtitle">أفضل الألعاب التي نوصي بها هذا الشهر</p>
+            </div>
+            
+            <div class="featured-games">
+                <div class="featured-slider" id="featuredSlider">
+                    <!-- سيتم تعبئته بواسطة JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <!-- قسم فئات الألعاب -->
+        <section class="categories-section">
+            <div class="section-header">
+                <h2 class="section-title">فئات <span class="highlight">الألعاب</span></h2>
+                <p class="section-subtitle">اختر النوع المفضل لديك واستمتع</p>
+            </div>
+            
+            <div class="categories-grid">
+                <div class="category-card" data-category="action">
+                    <div class="category-icon">
+                        <i class="fas fa-fist-raised"></i>
+                    </div>
+                    <h3>أكشن</h3>
+                    <p>ألعاب الحركة والإثارة</p>
+                    <span class="game-count">35 لعبة</span>
+                </div>
+                
+                <div class="category-card" data-category="adventure">
+                    <div class="category-icon">
+                        <i class="fas fa-mountain"></i>
+                    </div>
+                    <h3>مغامرة</h3>
+                    <p>استكشاف عوالم جديدة</p>
+                    <span class="game-count">28 لعبة</span>
+                </div>
+                
+                <div class="category-card" data-category="puzzle">
+                    <div class="category-icon">
+                        <i class="fas fa-puzzle-piece"></i>
+                    </div>
+                    <h3>ألغاز</h3>
+                    <p>تحدي عقلك بألعاب التفكير</p>
+                    <span class="game-count">42 لعبة</span>
+                </div>
+                
+                <div class="category-card" data-category="strategy">
+                    <div class="category-icon">
+                        <i class="fas fa-chess"></i>
+                    </div>
+                    <h3>إستراتيجية</h3>
+                    <p>خطط وافوز بذكاء</p>
+                    <span class="game-count">25 لعبة</span>
+                </div>
+                
+                <div class="category-card" data-category="racing">
+                    <div class="category-icon">
+                        <i class="fas fa-flag-checkered"></i>
+                    </div>
+                    <h3>سباقات</h3>
+                    <p>سرعة وتشويق على المضمار</p>
+                    <span class="game-count">18 لعبة</span>
+                </div>
+                
+                <div class="category-card" data-category="sports">
+                    <div class="category-icon">
+                        <i class="fas fa-futbol"></i>
+                    </div>
+                    <h3>رياضية</h3>
+                    <p>ألعاب رياضية واقعية</p>
+                    <span class="game-count">22 لعبة</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- قسم الألعاب بدون إنترنت -->
+        <section class="offline-section">
+            <div class="section-header">
+                <h2 class="section-title">ألعاب <span class="highlight">بدون إنترنت</span></h2>
+                <p class="section-subtitle">استمتع في أي وقت وأي مكان</p>
+            </div>
+            
+            <div class="offline-games" id="offlineGames">
+                <!-- سيتم تعبئته بواسطة JavaScript -->
+            </div>
+        </section>
+
+        <!-- قسم الإعلانات السفلية -->
+        <section class="bottom-ads">
+            <div class="ad-container">
+                <div class="ad-banner">
+                    <h3><i class="fas fa-trophy"></i> مسابقة الأسبوع</h3>
+                    <p>شارك في مسابقتنا الأسبوعية واربح جوائز قيمة</p>
+                    <a href="#" class="ad-btn">شارك الآن</a>
+                </div>
+                <div class="ad-banner">
+                    <h3><i class="fas fa-users"></i> متعدد اللاعبين</h3>
+                    <p>تحدى أصدقائك في ألعابنا متعددة اللاعبين</p>
+                    <a href="#multiplayer" class="ad-btn">استعرض الألعاب</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+   <!-- الفوتر -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Mogame Code</h3>
+                <p>منصة متكاملة لتطوير الأكواد، التطبيقات والألعاب الرقمية. نقدم حلولاً تقنية مبتكرة تلبي احتياجات المستخدمين.</p>
+                <div class="footer-social">
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-section">
+                <h3>الصفحات</h3>
+                <ul class="footer-links">
+                    <li><a href="index.html">الصفحة الرئيسية</a></li>
+                    <li><a href="codes.html">أكوادي</a></li>
+                    <li><a href="apps.html">التطبيقات</a></li>
+                    <li><a href="games.html">الألعاب</a></li>
+                    <li><a href="code_editor.html">محرر الأكواد</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h3>معلومات</h3>
+                <ul class="footer-links">
+                    <li><a href="about.html">من نحن</a></li>
+                    <li><a href="privacy.html">سياسة الخصوصية</a></li>
+                    <li><a href="terms.html">شروط الاستخدام</a></li>
+                    <li><a href="contact.html">اتصل بنا</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h3>الإعلانات</h3>
+                <div class="ad-space">
+                    <p>مساحة إعلانية</p>
+                    <small>للإعلان في الموقع، يرجى التواصل معنا</small>
+                </div>
+                <div class="newsletter">
+                    <p>اشترك في النشرة البريدية</p>
+                    <div class="newsletter-form">
+                        <input type="email" placeholder="بريدك الإلكتروني">
+                        <button type="submit"><i class="fas fa-paper-plane"></i></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2026 Mogame Code. جميع الحقوق محفوظة.</p>
+            <p>تم التطوير بواسطة <span class="highlight">Mogame Code Team</span></p>
+        </div>
+    </footer>
+
+
+    <!-- تأثيرات الخلفية -->
+    <div class="background-effects">
+        <div class="effect effect-1"></div>
+        <div class="effect effect-2"></div>
+        <div class="effect effect-3"></div>
+    </div>
+
+    <script src="games.js"></script>
+</body>
+</html>

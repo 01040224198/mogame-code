@@ -1,0 +1,400 @@
+/* codes.css - تصميم صفحة الأكواد */
+
+/* استيراد المتغيرات الأساسية */
+@import url('home.css');
+
+/* تحسينات خاصة بصفحة الأكواد */
+.codes-page {
+    background-color: var(--primary-color);
+}
+
+/* قسم العناوين */
+.hero-section {
+    padding: 80px 0 40px;
+    text-align: center;
+}
+
+.hero-content {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.hero-title {
+    font-size: 3rem;
+    margin-bottom: 20px;
+}
+
+.hero-subtitle {
+    font-size: 1.2rem;
+    color: var(--text-secondary);
+    margin-bottom: 40px;
+}
+
+/* شريط البحث */
+.search-box {
+    position: relative;
+    max-width: 600px;
+    margin: 0 auto 40px;
+    display: flex;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: var(--radius);
+    border: 1px solid rgba(0, 168, 255, 0.2);
+    overflow: hidden;
+    transition: var(--transition);
+}
+
+.search-box:focus-within {
+    border-color: var(--secondary-color);
+    box-shadow: 0 0 20px rgba(0, 168, 255, 0.2);
+}
+
+.search-box i {
+    padding: 0 20px;
+    color: var(--text-secondary);
+    display: flex;
+    align-items: center;
+    font-size: 1.2rem;
+}
+
+.search-box input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    padding: 18px 10px;
+    color: var(--text-color);
+    font-size: 1.1rem;
+    outline: none;
+}
+
+.search-box input::placeholder {
+    color: var(--text-secondary);
+}
+
+.search-btn {
+    background: var(--gradient);
+    color: white;
+    border: none;
+    padding: 0 30px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.search-btn:hover {
+    background: linear-gradient(135deg, var(--accent-color) 0%, var(--secondary-color) 100%);
+}
+
+/* عوامل التصفية */
+.filters {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 30px;
+}
+
+.filter-btn {
+    padding: 12px 25px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(0, 168, 255, 0.2);
+    color: var(--text-secondary);
+    border-radius: var(--radius);
+    cursor: pointer;
+    font-weight: 500;
+    transition: var(--transition);
+}
+
+.filter-btn:hover {
+    background: rgba(0, 168, 255, 0.1);
+    color: var(--text-color);
+}
+
+.filter-btn.active {
+    background: var(--gradient);
+    color: white;
+    border-color: var(--secondary-color);
+    box-shadow: 0 5px 15px rgba(0, 168, 255, 0.3);
+}
+
+/* شبكة الأكواد */
+.codes-section {
+    padding: 60px 0;
+}
+
+.codes-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 30px;
+    margin: 40px 0;
+}
+
+.code-card {
+    background: var(--card-bg);
+    border-radius: var(--radius);
+    overflow: hidden;
+    border: 1px solid var(--card-border);
+    transition: var(--transition);
+    position: relative;
+    cursor: pointer;
+}
+
+.code-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+    border-color: var(--secondary-color);
+}
+
+.code-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 100%;
+    height: 5px;
+    background: var(--gradient);
+    z-index: 1;
+}
+
+.code-image {
+    height: 200px;
+    background: linear-gradient(135deg, var(--primary-color), var(--card-bg));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.code-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: var(--transition);
+}
+
+.code-card:hover .code-image img {
+    transform: scale(1.05);
+}
+
+.code-badge {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    background: var(--gradient);
+    color: white;
+    padding: 8px 15px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    z-index: 2;
+}
+
+.code-content {
+    padding: 25px;
+}
+
+.code-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 15px;
+}
+
+.code-title {
+    font-size: 1.3rem;
+    margin-bottom: 5px;
+    color: var(--text-color);
+}
+
+.code-category {
+    display: inline-block;
+    padding: 5px 12px;
+    background: rgba(0, 168, 255, 0.1);
+    color: var(--secondary-color);
+    border-radius: 15px;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.code-description {
+    color: var(--text-secondary);
+    margin-bottom: 20px;
+    line-height: 1.6;
+    font-size: 0.95rem;
+}
+
+.code-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 15px;
+    border-top: 1px solid var(--card-border);
+}
+
+.code-date {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+}
+
+.code-download {
+    background: rgba(0, 168, 255, 0.1);
+    color: var(--secondary-color);
+    border: 1px solid rgba(0, 168, 255, 0.3);
+    padding: 8px 20px;
+    border-radius: var(--radius);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: var(--transition);
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.code-download:hover {
+    background: rgba(0, 168, 255, 0.2);
+    transform: translateY(-2px);
+}
+
+.code-download.requires-login {
+    background: rgba(255, 71, 87, 0.1);
+    color: #ff4757;
+    border-color: rgba(255, 71, 87, 0.3);
+}
+
+.code-download.requires-login:hover {
+    background: rgba(255, 71, 87, 0.2);
+}
+
+/* إخفاء زر التحميل من البطاقات في الصفحة الرئيسية */
+.code-download {
+    display: none !important;
+}
+
+/* زر تحميل المزيد */
+.load-more {
+    text-align: center;
+    margin-top: 50px;
+}
+
+.load-more-btn {
+    background: var(--gradient);
+    color: white;
+    border: none;
+    padding: 15px 40px;
+    border-radius: var(--radius);
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    box-shadow: 0 8px 25px rgba(0, 168, 255, 0.3);
+}
+
+.load-more-btn:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 30px rgba(0, 168, 255, 0.4);
+}
+
+.load-more-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* قسم الإعلانات */
+.ads-section {
+    padding: 40px 0;
+}
+
+.ad-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+.ad-banner {
+    background: linear-gradient(135deg, rgba(0, 168, 255, 0.1), rgba(0, 151, 230, 0.05));
+    border: 2px dashed var(--secondary-color);
+    border-radius: var(--radius);
+    padding: 40px 20px;
+    text-align: center;
+    transition: var(--transition);
+}
+
+.ad-banner:hover {
+    background: linear-gradient(135deg, rgba(0, 168, 255, 0.15), rgba(0, 151, 230, 0.1));
+    transform: translateY(-5px);
+}
+
+.ad-banner h3 {
+    color: var(--secondary-color);
+    margin-bottom: 10px;
+    font-size: 1.5rem;
+}
+
+.ad-banner p {
+    color: var(--text-secondary);
+}
+
+/* رسالة عدم توفر أكواد */
+.no-codes {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 60px 20px;
+}
+
+.no-codes i {
+    font-size: 4rem;
+    color: var(--secondary-color);
+    margin-bottom: 20px;
+    opacity: 0.5;
+}
+
+.no-codes h3 {
+    font-size: 1.8rem;
+    margin-bottom: 15px;
+    color: var(--text-color);
+}
+
+.no-codes p {
+    color: var(--text-secondary);
+    max-width: 600px;
+    margin: 0 auto 25px;
+}
+
+/* تصميم متجاوب */
+@media (max-width: 768px) {
+    .hero-title {
+        font-size: 2.2rem;
+    }
+    
+    .search-box {
+        flex-direction: column;
+    }
+    
+    .search-box input {
+        padding: 15px;
+    }
+    
+    .search-btn {
+        padding: 15px;
+        width: 100%;
+    }
+    
+    .filters {
+        gap: 10px;
+    }
+    
+    .filter-btn {
+        padding: 10px 20px;
+        font-size: 0.9rem;
+    }
+    
+    .codes-grid {
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        gap: 20px;
+    }
+}

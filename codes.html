@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mogame Code - الأكواد</title>
+    <link rel="stylesheet" href="codes.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/x-icon" href="images/logo.png">
+</head>
+<body class="dark-mode">
+    <!-- شريط التنقل -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo-section">
+                <a href="index.html" class="logo-link">
+                    <img src="images/logo.png" alt="Mogame Code Logo" class="logo">
+                    <span class="site-name">Mogame Code</span>
+                </a>
+            </div>
+            
+            <div class="nav-links">
+                <a href="index.html" class="nav-link"><i class="fas fa-home"></i> الصفحة الرئيسية</a>
+                <a href="codes.html" class="nav-link active"><i class="fas fa-code"></i> اكوادي</a>
+                <a href="apps.html" class="nav-link"><i class="fas fa-mobile-alt"></i> التطبيقات</a>
+                <a href="games.html" class="nav-link"><i class="fas fa-gamepad"></i> الألعاب</a>
+                <a href="code_editor.html" class="nav-link"><i class="fas fa-edit"></i> محرر اكواد</a>
+                
+                <!-- زر تسجيل الدخول/الملف الشخصي -->
+                <div class="auth-section" id="authSection">
+                    <!-- سيتم تعبئته بواسطة JavaScript -->
+                </div>
+            </div>
+            
+            <button class="menu-toggle" id="menuToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- المحتوى الرئيسي -->
+    <main class="main-content">
+        <!-- قسم العناوين -->
+        <section class="hero-section">
+            <div class="hero-content">
+                <h1 class="hero-title">مكتبة <span class="highlight">الأكواد</span></h1>
+                <p class="hero-subtitle">اكتشف مجموعة واسعة من الأكواد الجاهزة للاستخدام في مشاريعك</p>
+                
+                <!-- شريط البحث -->
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="searchInput" placeholder="ابحث عن كود...">
+                    <button class="search-btn" id="searchBtn">بحث</button>
+                </div>
+                
+                <!-- عوامل التصفية -->
+                <div class="filters">
+                    <button class="filter-btn active" data-filter="all">الكل</button>
+                    <button class="filter-btn" data-filter="html">HTML</button>
+                    <button class="filter-btn" data-filter="css">CSS</button>
+                    <button class="filter-btn" data-filter="js">JavaScript</button>
+                    <button class="filter-btn" data-filter="php">PHP</button>
+                    <button class="filter-btn" data-filter="python">Python</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- قسم الأكواد -->
+        <section class="codes-section">
+            <div class="section-header">
+                <h2 class="section-title">أحدث الأكواد</h2>
+                <p class="section-subtitle">أفضل الأكواد المميزة والمحدثة باستمرار</p>
+            </div>
+            
+            <!-- شبكة الأكواد -->
+            <div class="codes-grid" id="codesGrid">
+                <!-- سيتم تعبئته بواسطة JavaScript -->
+            </div>
+            
+            <!-- زر تحميل المزيد -->
+            <div class="load-more">
+                <button class="load-more-btn" id="loadMoreBtn">
+                    <i class="fas fa-sync-alt"></i> تحميل المزيد
+                </button>
+            </div>
+        </section>
+
+        <!-- قسم الإعلانات -->
+        <section class="ads-section">
+            <div class="ad-container">
+                <div class="ad-banner" id="adBanner1">
+                    <h3>مساحة إعلانية</h3>
+                    <p>للإعلان هنا، تواصل معنا</p>
+                </div>
+                <div class="ad-banner" id="adBanner2">
+                    <h3>عرض خاص</h3>
+                    <p>احصل على خصم 20% على الأكواد المميزة</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- الفوتر -->
+      <!-- الفوتر -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Mogame Code</h3>
+                <p>منصة متكاملة لتطوير الأكواد، التطبيقات والألعاب الرقمية. نقدم حلولاً تقنية مبتكرة تلبي احتياجات المستخدمين.</p>
+                <div class="footer-social">
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-section">
+                <h3>الصفحات</h3>
+                <ul class="footer-links">
+                    <li><a href="index.html">الصفحة الرئيسية</a></li>
+                    <li><a href="codes.html">أكوادي</a></li>
+                    <li><a href="apps.html">التطبيقات</a></li>
+                    <li><a href="games.html">الألعاب</a></li>
+                    <li><a href="code_editor.html">محرر الأكواد</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h3>معلومات</h3>
+                <ul class="footer-links">
+                    <li><a href="about.html">من نحن</a></li>
+                    <li><a href="privacy.html">سياسة الخصوصية</a></li>
+                    <li><a href="terms.html">شروط الاستخدام</a></li>
+                    <li><a href="contact.html">اتصل بنا</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h3>الإعلانات</h3>
+                <div class="ad-space">
+                    <p>مساحة إعلانية</p>
+                    <small>للإعلان في الموقع، يرجى التواصل معنا</small>
+                </div>
+                <div class="newsletter">
+                    <p>اشترك في النشرة البريدية</p>
+                    <div class="newsletter-form">
+                        <input type="email" placeholder="بريدك الإلكتروني">
+                        <button type="submit"><i class="fas fa-paper-plane"></i></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2026 Mogame Code. جميع الحقوق محفوظة.</p>
+            <p>تم التطوير بواسطة <span class="highlight">Mogame Code Team</span></p>
+        </div>
+    </footer>
+
+    <!-- تأثيرات إضافية -->
+    <div class="background-effects">
+        <div class="effect effect-1"></div>
+        <div class="effect effect-2"></div>
+        <div class="effect effect-3"></div>
+    </div>
+    <script src="codes.js"></script>
+</body>
+</html>

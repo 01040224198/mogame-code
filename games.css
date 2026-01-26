@@ -1,0 +1,813 @@
+/* games.css - تصميم صفحة الألعاب */
+
+/* استيراد المتغيرات الأساسية */
+@import url('home.css');
+
+/* تحسينات خاصة بصفحة الألعاب */
+.games-page {
+    background-color: var(--primary-color);
+}
+
+/* قسم العناوين */
+.hero-section {
+    padding: 80px 0 40px;
+    text-align: center;
+    background: linear-gradient(135deg, rgba(0, 168, 255, 0.1), transparent);
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 100%;
+    height: 100%;
+    background: url('images/game-pattern.png');
+    opacity: 0.03;
+    z-index: -1;
+}
+
+.hero-content {
+    max-width: 900px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 2;
+}
+
+.hero-title {
+    font-size: 3rem;
+    margin-bottom: 20px;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+}
+
+.hero-subtitle {
+    font-size: 1.2rem;
+    color: var(--text-secondary);
+    margin-bottom: 40px;
+}
+
+/* شريط البحث */
+.search-box {
+    position: relative;
+    max-width: 600px;
+    margin: 0 auto 40px;
+    display: flex;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: var(--radius);
+    border: 1px solid rgba(0, 168, 255, 0.2);
+    overflow: hidden;
+    transition: var(--transition);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+.search-box:focus-within {
+    border-color: var(--secondary-color);
+    box-shadow: 0 0 20px rgba(0, 168, 255, 0.3);
+}
+
+.search-box i {
+    padding: 0 20px;
+    color: var(--text-secondary);
+    display: flex;
+    align-items: center;
+    font-size: 1.2rem;
+}
+
+.search-box input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    padding: 18px 10px;
+    color: var(--text-color);
+    font-size: 1.1rem;
+    outline: none;
+}
+
+.search-box input::placeholder {
+    color: var(--text-secondary);
+}
+
+.search-btn {
+    background: var(--gradient);
+    color: white;
+    border: none;
+    padding: 0 30px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.search-btn:hover {
+    background: linear-gradient(135deg, var(--accent-color) 0%, var(--secondary-color) 100%);
+}
+
+/* عوامل التصفية */
+.filters {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 30px;
+    padding: 0 10px;
+}
+
+.filter-btn {
+    padding: 10px 22px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(0, 168, 255, 0.2);
+    color: var(--text-secondary);
+    border-radius: 25px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: var(--transition);
+    font-size: 0.9rem;
+    position: relative;
+    overflow: hidden;
+}
+
+.filter-btn:hover {
+    background: rgba(0, 168, 255, 0.1);
+    color: var(--text-color);
+    transform: translateY(-2px);
+}
+
+.filter-btn.active {
+    background: linear-gradient(135deg, #ff9f1a 0%, #fbc531 100%);
+    color: #000;
+    border-color: #fbc531;
+    box-shadow: 0 5px 15px rgba(251, 197, 49, 0.3);
+    font-weight: 600;
+}
+
+/* إحصائيات */
+.stats-section {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 30px;
+    margin-top: 60px;
+    padding: 0 20px;
+}
+
+.stat-card {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    background: rgba(255, 255, 255, 0.05);
+    padding: 20px;
+    border-radius: var(--radius);
+    border: 1px solid rgba(0, 168, 255, 0.1);
+    min-width: 200px;
+    transition: var(--transition);
+}
+
+.stat-card:hover {
+    background: rgba(255, 255, 255, 0.08);
+    transform: translateY(-5px);
+    border-color: var(--secondary-color);
+}
+
+.stat-card i {
+    font-size: 2.5rem;
+    color: var(--secondary-color);
+}
+
+.stat-card h3 {
+    font-size: 2rem;
+    margin-bottom: 5px;
+    background: var(--gradient);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.stat-card p {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+}
+
+/* قسم الإعلانات العلوية */
+.top-ads {
+    padding: 40px 0;
+}
+
+.ad-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.ad-banner {
+    background: linear-gradient(135deg, rgba(0, 168, 255, 0.1), rgba(0, 151, 230, 0.05));
+    border: 2px dashed var(--secondary-color);
+    border-radius: var(--radius);
+    padding: 30px;
+    text-align: center;
+    transition: var(--transition);
+    position: relative;
+    overflow: hidden;
+}
+
+.ad-banner:hover {
+    background: linear-gradient(135deg, rgba(0, 168, 255, 0.15), rgba(0, 151, 230, 0.1));
+    transform: translateY(-5px);
+}
+
+.ad-banner h3 {
+    color: var(--secondary-color);
+    margin-bottom: 10px;
+    font-size: 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.ad-banner h2 {
+    font-size: 2.5rem;
+    margin: 10px 0;
+    background: linear-gradient(135deg, #ff9f1a 0%, #fbc531 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.ad-banner p {
+    color: var(--text-secondary);
+    margin-bottom: 25px;
+    font-size: 1.1rem;
+}
+
+.ad-btn {
+    display: inline-block;
+    background: linear-gradient(135deg, #ff9f1a 0%, #fbc531 100%);
+    color: #000;
+    text-decoration: none;
+    padding: 12px 30px;
+    border-radius: var(--radius);
+    font-weight: 600;
+    transition: var(--transition);
+    border: none;
+    cursor: pointer;
+}
+
+.ad-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(251, 197, 49, 0.3);
+}
+
+.ad-large {
+    padding: 50px;
+}
+
+.game-ad {
+    background: linear-gradient(135deg, rgba(255, 159, 26, 0.1), rgba(251, 197, 49, 0.05));
+    border-color: #fbc531;
+}
+
+/* قسم الألعاب */
+.games-section {
+    padding: 60px 0;
+}
+
+.games-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 30px;
+    margin: 40px 0;
+}
+
+.game-card {
+    background: var(--card-bg);
+    border-radius: var(--radius);
+    overflow: hidden;
+    border: 1px solid var(--card-border);
+    transition: var(--transition);
+    position: relative;
+    cursor: pointer;
+    transform-style: preserve-3d;
+    perspective: 1000px;
+}
+
+.game-card:hover {
+    transform: translateY(-10px) rotateX(5deg);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+    border-color: var(--secondary-color);
+}
+
+.game-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 100%;
+    height: 5px;
+    background: linear-gradient(90deg, var(--secondary-color), var(--accent-color));
+    z-index: 2;
+}
+
+.game-image {
+    height: 200px;
+    background: linear-gradient(135deg, var(--primary-color), #1a1a2e);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.game-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: var(--transition);
+    filter: brightness(0.9);
+}
+
+.game-card:hover .game-image img {
+    transform: scale(1.1);
+    filter: brightness(1.1);
+}
+
+.game-badge {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    background: linear-gradient(135deg, #ff9f1a 0%, #fbc531 100%);
+    color: #000;
+    padding: 6px 15px;
+    border-radius: 15px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    z-index: 3;
+    box-shadow: 0 3px 10px rgba(251, 197, 49, 0.3);
+}
+
+.game-offline {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: rgba(0, 168, 255, 0.9);
+    color: white;
+    padding: 6px 12px;
+    border-radius: 15px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    z-index: 3;
+}
+
+.game-content {
+    padding: 25px;
+    position: relative;
+    z-index: 2;
+}
+
+.game-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 15px;
+}
+
+.game-title {
+    font-size: 1.4rem;
+    margin-bottom: 8px;
+    color: var(--text-color);
+    line-height: 1.3;
+    font-weight: 600;
+}
+
+.game-category {
+    display: inline-block;
+    padding: 4px 12px;
+    background: rgba(0, 168, 255, 0.1);
+    color: var(--secondary-color);
+    border-radius: 15px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    margin-top: 5px;
+}
+
+.game-description {
+    color: var(--text-secondary);
+    margin-bottom: 20px;
+    line-height: 1.6;
+    font-size: 0.9rem;
+    height: 60px;
+    overflow: hidden;
+    position: relative;
+}
+
+.game-description::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 100%;
+    height: 20px;
+    background: linear-gradient(to top, var(--card-bg), transparent);
+}
+
+.game-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 15px;
+    border-top: 1px solid var(--card-border);
+}
+
+.game-rating {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    color: #fbc531;
+    font-size: 0.9rem;
+}
+
+.game-rating span {
+    color: var(--text-secondary);
+    margin-right: 5px;
+}
+
+.game-size {
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+    background: rgba(255, 255, 255, 0.05);
+    padding: 4px 10px;
+    border-radius: 12px;
+}
+
+/* إخفاء زر التحميل من البطاقات في الصفحة الرئيسية */
+.game-download {
+    display: none !important;
+}
+
+/* حالات التحميل والرسائل */
+.loading-state {
+    text-align: center;
+    padding: 60px 20px;
+    grid-column: 1 / -1;
+}
+
+.loading-state .spinner {
+    width: 50px;
+    height: 50px;
+    border: 4px solid rgba(0, 168, 255, 0.2);
+    border-top: 4px solid var(--secondary-color);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin: 0 auto 20px;
+}
+
+.no-games {
+    text-align: center;
+    padding: 80px 20px;
+    grid-column: 1 / -1;
+}
+
+.no-games i {
+    font-size: 4rem;
+    color: var(--secondary-color);
+    margin-bottom: 20px;
+    opacity: 0.5;
+    animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+.no-games h3 {
+    font-size: 1.8rem;
+    margin-bottom: 15px;
+    color: var(--text-color);
+}
+
+.no-games p {
+    color: var(--text-secondary);
+    max-width: 600px;
+    margin: 0 auto 25px;
+}
+
+/* قسم الألعاب المميزة */
+.featured-section {
+    padding: 60px 0;
+    background: linear-gradient(135deg, rgba(0, 168, 255, 0.05), transparent);
+    position: relative;
+}
+
+.featured-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 100%;
+    height: 100%;
+    background: url('images/game-pattern.png');
+    opacity: 0.02;
+    z-index: -1;
+}
+
+.featured-games {
+    position: relative;
+    padding: 20px 0;
+}
+
+.featured-slider {
+    display: flex;
+    overflow-x: auto;
+    gap: 30px;
+    padding: 20px 10px;
+    margin: 40px 0;
+    scrollbar-width: thin;
+    scrollbar-color: var(--secondary-color) transparent;
+}
+
+.featured-slider::-webkit-scrollbar {
+    height: 8px;
+}
+
+.featured-slider::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 4px;
+}
+
+.featured-slider::-webkit-scrollbar-thumb {
+    background: linear-gradient(135deg, #ff9f1a 0%, #fbc531 100%);
+    border-radius: 4px;
+}
+
+.featured-game {
+    min-width: 320px;
+    background: var(--card-bg);
+    border-radius: var(--radius);
+    overflow: hidden;
+    border: 1px solid var(--card-border);
+    transition: var(--transition);
+    position: relative;
+    cursor: pointer;
+}
+
+.featured-game:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
+    border-color: #fbc531;
+}
+
+.featured-game::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 100%;
+    height: 5px;
+    background: linear-gradient(90deg, #ff9f1a 0%, #fbc531 100%);
+    z-index: 2;
+}
+
+.featured-game .game-image {
+    height: 180px;
+}
+
+.featured-game .game-content {
+    padding: 20px;
+}
+
+.featured-game .game-title {
+    font-size: 1.5rem;
+}
+
+/* قسم فئات الألعاب */
+.categories-section {
+    padding: 60px 0;
+}
+
+.categories-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 25px;
+    margin-top: 40px;
+}
+
+.category-card {
+    background: var(--card-bg);
+    border-radius: var(--radius);
+    padding: 30px 25px;
+    text-align: center;
+    border: 1px solid var(--card-border);
+    transition: var(--transition);
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+}
+
+.category-card:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+    border-color: var(--secondary-color);
+}
+
+.category-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 100%;
+    height: 4px;
+    background: linear-gradient(90deg, var(--secondary-color), var(--accent-color));
+}
+
+.category-icon {
+    font-size: 2.8rem;
+    color: var(--secondary-color);
+    margin-bottom: 20px;
+    transition: var(--transition);
+}
+
+.category-card:hover .category-icon {
+    transform: scale(1.2) rotate(5deg);
+    color: #fbc531;
+}
+
+.category-card h3 {
+    font-size: 1.4rem;
+    margin-bottom: 10px;
+    color: var(--text-color);
+}
+
+.category-card p {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    margin-bottom: 15px;
+}
+
+.game-count {
+    display: inline-block;
+    background: linear-gradient(135deg, rgba(255, 159, 26, 0.1), rgba(251, 197, 49, 0.05));
+    color: #fbc531;
+    padding: 5px 15px;
+    border-radius: 15px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    border: 1px solid rgba(251, 197, 49, 0.2);
+}
+
+/* قسم الألعاب بدون إنترنت */
+.offline-section {
+    padding: 60px 0;
+    background: linear-gradient(135deg, rgba(0, 168, 255, 0.05), transparent);
+}
+
+.offline-games {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 25px;
+    margin-top: 40px;
+}
+
+.offline-game {
+    background: var(--card-bg);
+    border-radius: var(--radius);
+    padding: 25px;
+    text-align: center;
+    border: 1px solid rgba(0, 168, 255, 0.3);
+    transition: var(--transition);
+    cursor: pointer;
+}
+
+.offline-game:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0, 168, 255, 0.2);
+    border-color: var(--secondary-color);
+}
+
+.offline-game i {
+    font-size: 2.5rem;
+    color: var(--secondary-color);
+    margin-bottom: 15px;
+}
+
+.offline-game h4 {
+    font-size: 1.2rem;
+    margin-bottom: 10px;
+    color: var(--text-color);
+}
+
+.offline-game p {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    margin-bottom: 15px;
+}
+
+/* قسم الإعلانات السفلية */
+.bottom-ads {
+    padding: 40px 0;
+}
+
+.bottom-ads .ad-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+/* تصميم متجاوب */
+@media (max-width: 992px) {
+    .hero-title {
+        font-size: 2.5rem;
+    }
+    
+    .games-grid {
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        gap: 20px;
+    }
+    
+    .stats-section {
+        gap: 20px;
+    }
+    
+    .stat-card {
+        min-width: 170px;
+        padding: 15px;
+    }
+}
+
+@media (max-width: 768px) {
+    .hero-title {
+        font-size: 2rem;
+    }
+    
+    .search-box {
+        flex-direction: column;
+    }
+    
+    .search-box input {
+        padding: 15px;
+    }
+    
+    .search-btn {
+        padding: 15px;
+        width: 100%;
+    }
+    
+    .filters {
+        gap: 8px;
+    }
+    
+    .filter-btn {
+        padding: 8px 16px;
+        font-size: 0.85rem;
+    }
+    
+    .stats-section {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .stat-card {
+        width: 100%;
+        max-width: 300px;
+    }
+    
+    .categories-grid {
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+        gap: 20px;
+    }
+    
+    .offline-games {
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+        gap: 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero-title {
+        font-size: 1.8rem;
+    }
+    
+    .ad-banner h2 {
+        font-size: 2rem;
+    }
+    
+    .game-card {
+        max-width: 100%;
+    }
+    
+    .featured-game {
+        min-width: 280px;
+    }
+    
+    .categories-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .offline-games {
+        grid-template-columns: 1fr;
+    }
+}
