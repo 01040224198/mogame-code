@@ -9,7 +9,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="icon" type="image/x-icon" href="logo.png">
+    <link rel="icon" type="image/x-icon" href="images/logo.png">
 </head>
 <body class="dark-mode">
     <!-- شريط التنقل -->
@@ -17,7 +17,7 @@
         <div class="nav-container">
             <div class="logo-section">
                 <a href="index.html" class="logo-link">
-                    <img src="logo.png" alt="Mogame Code Logo" class="logo">
+                    <img src="images/logo.png" alt="Mogame Code Logo" class="logo">
                     <span class="site-name">Mogame Code</span>
                 </a>
             </div>
@@ -30,23 +30,8 @@
                 <a href="code_editor.html" class="nav-link"><i class="fas fa-edit"></i> محرر اكواد</a>
                 
                 <!-- زر تسجيل الدخول/الملف الشخصي -->
-                <div class="auth-section">
-                    <a href="login.html" class="login-btn" id="loginBtn">
-                        <i class="fas fa-sign-in-alt"></i> تسجيل الدخول
-                    </a>
-                    <div class="user-profile hidden" id="userProfile">
-                        <div class="user-avatar">
-                            <i class="fas fa-user-circle"></i>
-                        </div>
-                        <span class="username" id="username">مستخدم</span>
-                        <div class="user-dropdown">
-                            <div class="user-info">
-                                <p><strong>البريد:</strong> <span id="userEmail"></span></p>
-                                <p><strong>تاريخ التسجيل:</strong> <span id="userDate"></span></p>
-                            </div>
-                            <a href="#" class="logout-btn" id="logoutBtn">تسجيل الخروج</a>
-                        </div>
-                    </div>
+                <div class="auth-section" id="authSection">
+                    <!-- سيتم تعبئته بواسطة JavaScript -->
                 </div>
             </div>
             
@@ -71,7 +56,7 @@
                 </div>
                 <div class="hero-image">
                     <div class="image-frame">
-                        <img src="profile.jpg" alt="Mogame Code" class="profile-img">
+                        <img src="https://f.top4top.io/p_3678698os1.jpeg" alt="Mogame Code" class="profile-img">
                     </div>
                 </div>
             </div>
@@ -340,10 +325,100 @@
         <div class="effect effect-3"></div>
     </div>
 
-    <script src="home.js"></script>
+    <!-- أكواد JavaScript للمسار -->
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // التحقق من حالة تسجيل الدخول
+        function checkAuth() {
+            try {
+                const loggedInUser = localStorage.getItem('loggedInUser') || 
+                                    sessionStorage.getItem('loggedInUser');
+                return loggedInUser ? JSON.parse(loggedInUser) : null;
+            } catch (error) {
+                return null;
+            }
+        }
+
+        // تهيئة شريط التنقل
+        function initNavigation(user) {
+            const authSection = document.getElementById('authSection');
+            if (!authSection) return;
+            
+            if (user) {
+                authSection.innerHTML = `
+                    <div class="user-profile">
+                        <div class="user-avatar">
+                            <i class="fas fa-user-circle"></i>
+                        </div>
+                        <span class="username">${user.name || 'مستخدم'}</span>
+                        <div class="user-dropdown">
+                            <div class="user-info">
+                                <p><strong>البريد:</strong> <span>${user.email}</span></p>
+                                <p><strong>تاريخ التسجيل:</strong> <span>${formatDate(user.date)}</span></p>
+                            </div>
+                            <a href="#" class="logout-btn" id="logoutBtn">تسجيل الخروج</a>
+                        </div>
+                    </div>
+                `;
+                
+                document.getElementById('logoutBtn').addEventListener('click', function(e) {
+                    e.preventDefault();
+                    localStorage.removeItem('loggedInUser');
+                    sessionStorage.removeItem('loggedInUser');
+                    location.reload();
+                });
+            } else {
+                authSection.innerHTML = `
+                    <a href="login.html" class="login-btn">
+                        <i class="fas fa-sign-in-alt"></i> تسجيل الدخول
+                    </a>
+                `;
+            }
+            
+            // تهيئة قائمة التنقل للموبايل
+            const menuToggle = document.getElementById('menuToggle');
+            const navLinks = document.querySelector('.nav-links');
+            
+            if (menuToggle && navLinks) {
+                menuToggle.addEventListener('click', function() {
+                    navLinks.classList.toggle('active');
+                    menuToggle.innerHTML = navLinks.classList.contains('active') 
+                        ? '<i class="fas fa-times"></i>' 
+                        : '<i class="fas fa-bars"></i>';
+                });
+                
+                document.querySelectorAll('.nav-link').forEach(link => {
+                    link.addEventListener('click', () => {
+                        navLinks.classList.remove('active');
+                        menuToggle.innerHTML = '<i class="fas fa-bars"></i>';
+                    });
+                });
+            }
+        }
+
+        // تنسيق التاريخ
+        function formatDate(dateString) {
+            try {
+                const date = new Date(dateString);
+                return date.toLocaleDateString('ar-EG', {
+                    year: 'numeric',
+                    month: 'long',
+                    day: 'numeric'
+                });
+            } catch (e) {
+                return dateString || 'غير محدد';
+            }
+        }
+
+        // تهيئة الصفحة
+        const user = checkAuth();
+        initNavigation(user);
+        
+        // تأثيرات الظهور
+        setTimeout(() => {
+            document.body.style.opacity = '1';
+        }, 100);
+    });
+    </script>
 </body>
-
 </html>
-
-
-
